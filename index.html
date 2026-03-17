@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0f1117">
+  <title>성서정과 만년 캘린더 | Lectionary Calendar</title>
+  <meta name="description" content="RCL 3년 주기(가해·나해·다해) 성서정과 만년 캘린더. 교회력 절기와 성경 본문을 한눈에 확인하세요.">
+  <meta property="og:title" content="성서정과 만년 캘린더">
+  <meta property="og:description" content="3년 주기 성서정과 데이터 기반의 만년 교회력 캘린더">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ── 헤더 ── -->
+  <header id="app-header" role="banner">
+    <div class="header-inner">
+      <!-- 로고 -->
+      <div class="logo-wrap">
+        <span class="logo-main">성서정과 캘린더</span>
+        <span class="logo-sub">Lectionary Calendar</span>
+      </div>
+
+      <!-- 연도/월 네비게이션 -->
+      <nav class="nav-group" aria-label="날짜 탐색">
+        <button class="nav-btn" id="prev-year" aria-label="이전 연도">«</button>
+        <button class="nav-btn" id="prev-month" aria-label="이전 달">‹</button>
+        <div class="nav-date-display">
+          <span class="nav-year" id="nav-year">2026년</span>
+          <strong class="nav-month-year" id="nav-month-year">3월</strong>
+        </div>
+        <button class="nav-btn" id="next-month" aria-label="다음 달">›</button>
+        <button class="nav-btn" id="next-year" aria-label="다음 연도">»</button>
+        <button class="today-btn" id="today-btn">오늘</button>
+      </nav>
+
+      <!-- 검색 -->
+      <div class="search-wrap" role="search">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input
+          type="search"
+          id="search-input"
+          class="search-input"
+          placeholder="절기 검색..."
+          aria-label="절기 검색"
+          autocomplete="off"
+        >
+        <div id="search-dropdown" class="search-dropdown" role="listbox" aria-label="검색 결과"></div>
+      </div>
+
+      <!-- 절기 패널 토글 -->
+      <button class="seasons-toggle-btn" id="seasons-toggle" aria-label="절기 빠른 보기" aria-expanded="false">
+        <span>🗓</span><span>절기 보기</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ── 절기 빠른 보기 패널 ── -->
+  <section id="seasons-panel" aria-label="연도별 주요 절기">
+    <div class="seasons-panel-inner">
+      <p class="seasons-panel-title">주요 절기 한눈에 보기</p>
+      <div id="seasons-grid" class="seasons-grid"></div>
+    </div>
+  </section>
+
+  <!-- ── 교회력 배너 ── -->
+  <div id="church-year-banner" aria-live="polite"></div>
+
+  <!-- ── 메인 레이아웃 ── -->
+  <main id="main-layout" role="main">
+
+    <!-- 캘린더 영역 -->
+    <section id="calendar-section" aria-label="캘린더">
+      <!-- 요일 헤더 -->
+      <div class="calendar-header" role="row" aria-label="요일">
+        <div class="calendar-weekday sunday" role="columnheader">일</div>
+        <div class="calendar-weekday" role="columnheader">월</div>
+        <div class="calendar-weekday" role="columnheader">화</div>
+        <div class="calendar-weekday" role="columnheader">수</div>
+        <div class="calendar-weekday" role="columnheader">목</div>
+        <div class="calendar-weekday saturday" role="columnheader">금</div>
+        <div class="calendar-weekday saturday" role="columnheader">토</div>
+      </div>
+      <!-- 날짜 그리드 -->
+      <div id="calendar-grid" class="calendar-grid" role="grid" aria-label="날짜 목록"></div>
+    </section>
+
+    <!-- 사이드 패널 (데스크탑) -->
+    <aside id="side-panel" aria-label="성경 본문">
+      <div class="side-card">
+        <div id="side-panel-content">
+          <div class="side-empty">
+            <div class="side-empty-icon">✝</div>
+            <div class="side-empty-title">날짜를 선택하세요</div>
+            <div class="side-empty-sub">일요일을 클릭하면 해당 주일의<br>성서정과 본문을 확인할 수 있습니다.</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+  </main>
+
+  <!-- ── 모바일 바텀 시트 ── -->
+  <div id="sheet-overlay" aria-hidden="true"></div>
+  <div id="mobile-sheet" role="dialog" aria-label="성경 본문" aria-modal="true">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <button class="sheet-close-btn" id="sheet-close-btn" aria-label="닫기">✕</button>
+    <div id="mobile-sheet-content" style="padding-top:1rem"></div>
+  </div>
+
+  <!-- 스크립트: 데이터 먼저, 엔진, 앱 순서 -->
+  <script src="lectionary-a.js"></script>
+  <script src="lectionary-b.js"></script>
+  <script src="lectionary-c.js"></script>
+  <script src="lectionary-engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

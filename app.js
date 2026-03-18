@@ -14,7 +14,7 @@ const state = {
   currentYear: new Date().getFullYear(),
   currentMonth: new Date().getMonth(), // 0-indexed
   selectedDate: null,
-  seasonsPanelOpen: false,
+  seasonsPanelOpen: true, // 기본 열림
 };
 
 // ─────────────────────────────────────
@@ -487,6 +487,9 @@ function init() {
   bindEvents();
   renderChurchYearBanner();
   renderCalendar();
+
+  // 절기 패널 기본 열림
+  openSeasonsPanel();
 
   // 오늘 날짜 자동 선택
   selectDate(state.today);

@@ -107,13 +107,29 @@ body {
   padding: 0 1rem;
 }
 
+/* 헤더 2행 래퍼 */
 .header-inner {
   max-width: 1200px;
   margin: 0 auto;
   display: flex;
+  flex-direction: column;
+  padding: 8px 0;
+  gap: 6px;
+}
+
+/* 1행: 로고 + 네비게이션 */
+.header-row-1 {
+  display: flex;
   align-items: center;
-  gap: 1rem;
-  height: 60px;
+  gap: 0.75rem;
+  min-height: 40px;
+}
+
+/* 2행: 검색 + 절기버튼 */
+.header-row-2 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
 }
 
 .logo-wrap {
@@ -209,11 +225,12 @@ body {
 /* 검색 */
 .search-wrap {
   position: relative;
-  flex-shrink: 0;
+  flex: 1;
+  min-width: 0;
 }
 
 .search-input {
-  width: 180px;
+  width: 100%;
   padding: 0.35rem 0.75rem 0.35rem 2rem;
   background: var(--bg-tertiary);
   border: 1px solid var(--border-color);
@@ -230,7 +247,6 @@ body {
 .search-input:focus {
   border-color: var(--border-active);
   background: var(--bg-hover);
-  width: 220px;
 }
 
 .search-icon {
@@ -307,11 +323,11 @@ body {
   border-bottom: 1px solid var(--border-color);
   overflow: hidden;
   max-height: 0;
-  transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 #seasons-panel.open {
-  max-height: 300px;
+  max-height: 400px;
 }
 
 .seasons-panel-inner {
@@ -852,9 +868,6 @@ body {
   .calendar-cell {
     min-height: 64px;
   }
-
-  .search-input { width: 140px; }
-  .search-input:focus { width: 160px; }
 }
 
 /* ─────────────────────────────────────
@@ -863,20 +876,34 @@ body {
 @media (max-width: 600px) {
   html { font-size: 14px; }
 
+  /* 헤더 2행 모바일 조정 */
   .header-inner {
+    padding: 6px 0;
+    gap: 4px;
+  }
+
+  .header-row-1 {
     gap: 0.5rem;
-    height: 54px;
+    min-height: 36px;
+  }
+
+  .header-row-2 {
+    gap: 0.5rem;
   }
 
   .logo-wrap { display: none; }
 
-  .nav-date-display { min-width: 90px; }
-  .nav-month-year { font-size: 1rem; }
+  .nav-group { gap: 0.35rem; }
+  .nav-date-display { min-width: 80px; }
+  .nav-month-year { font-size: 0.95rem; }
+  .nav-btn { width: 30px; height: 30px; font-size: 0.9rem; }
+  .today-btn { padding: 0.2rem 0.6rem; font-size: 0.72rem; }
 
-  .seasons-toggle-btn span { display: none; }
+  /* 검색창: 2행에서 flex:1 이므로 별도 width 불필요 */
+  .search-input { font-size: 0.78rem; }
 
-  .search-input { width: 120px; }
-  .search-input:focus { width: 150px; }
+  /* 절기 보기 버튼: 텍스트 유지 (2행이므로 공간 여유 있음) */
+  .seasons-toggle-btn { font-size: 0.72rem; padding: 0.25rem 0.6rem; }
 
   .calendar-cell {
     min-height: 52px;
@@ -893,6 +920,10 @@ body {
   #main-layout { padding: 0.5rem; }
 
   #church-year-banner { padding: 0.4rem 0.75rem; }
+  
+  /* 모바일에서 절기 패널 스크롤 영역 더 작게 */
+  #seasons-panel.open { max-height: 320px; }
+  .seasons-grid { max-height: 240px; }
 }
 
 /* ─────────────────────────────────────

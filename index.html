@@ -16,43 +16,45 @@
   <!-- ── 헤더 ── -->
   <header id="app-header" role="banner">
     <div class="header-inner">
-      <!-- 로고 -->
-      <div class="logo-wrap">
-        <span class="logo-main">성서정과 캘린더</span>
-        <span class="logo-sub">Lectionary Calendar</span>
-      </div>
-
-      <!-- 연도/월 네비게이션 -->
-      <nav class="nav-group" aria-label="날짜 탐색">
-        <button class="nav-btn" id="prev-year" aria-label="이전 연도">«</button>
-        <button class="nav-btn" id="prev-month" aria-label="이전 달">‹</button>
-        <div class="nav-date-display">
-          <span class="nav-year" id="nav-year">2026년</span>
-          <strong class="nav-month-year" id="nav-month-year">3월</strong>
+      <!-- 1행: 로고 + 네비게이션 -->
+      <div class="header-row-1">
+        <div class="logo-wrap">
+          <span class="logo-main">성서정과 캘린더</span>
+          <span class="logo-sub">Lectionary Calendar</span>
         </div>
-        <button class="nav-btn" id="next-month" aria-label="다음 달">›</button>
-        <button class="nav-btn" id="next-year" aria-label="다음 연도">»</button>
-        <button class="today-btn" id="today-btn">오늘</button>
-      </nav>
 
-      <!-- 검색 -->
-      <div class="search-wrap" role="search">
-        <span class="search-icon" aria-hidden="true">🔍</span>
-        <input
-          type="search"
-          id="search-input"
-          class="search-input"
-          placeholder="절기 검색..."
-          aria-label="절기 검색"
-          autocomplete="off"
-        >
-        <div id="search-dropdown" class="search-dropdown" role="listbox" aria-label="검색 결과"></div>
+        <nav class="nav-group" aria-label="날짜 탐색">
+          <button class="nav-btn" id="prev-year" aria-label="이전 연도">«</button>
+          <button class="nav-btn" id="prev-month" aria-label="이전 달">‹</button>
+          <div class="nav-date-display">
+            <span class="nav-year" id="nav-year">2026년</span>
+            <strong class="nav-month-year" id="nav-month-year">3월</strong>
+          </div>
+          <button class="nav-btn" id="next-month" aria-label="다음 달">›</button>
+          <button class="nav-btn" id="next-year" aria-label="다음 연도">»</button>
+          <button class="today-btn" id="today-btn">오늘</button>
+        </nav>
       </div>
 
-      <!-- 절기 패널 토글 -->
-      <button class="seasons-toggle-btn" id="seasons-toggle" aria-label="절기 빠른 보기" aria-expanded="false">
-        <span>🗓</span><span>절기 보기</span>
-      </button>
+      <!-- 2행: 검색 + 절기 보기 -->
+      <div class="header-row-2">
+        <div class="search-wrap" role="search">
+          <span class="search-icon" aria-hidden="true">🔍</span>
+          <input
+            type="search"
+            id="search-input"
+            class="search-input"
+            placeholder="절기 또는 날짜 검색..."
+            aria-label="절기 검색"
+            autocomplete="off"
+          >
+          <div id="search-dropdown" class="search-dropdown" role="listbox" aria-label="검색 결과"></div>
+        </div>
+
+        <button class="seasons-toggle-btn" id="seasons-toggle" aria-label="절기 빠른 보기" aria-expanded="true">
+          <span>🗓</span><span>절기 보기</span>
+        </button>
+      </div>
     </div>
   </header>
 

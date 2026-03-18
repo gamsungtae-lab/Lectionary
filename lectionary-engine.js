@@ -183,23 +183,26 @@ function getSundayKey(date, year) {
   const cal = getChurchCalendar(year);
   const dateOnly = new Date(date.getFullYear(), date.getMonth(), date.getDate());
 
+  // ⚠️ 우선순위 원칙:
+  //  ① 고정 특별일 먼저 (변화주일, 사순절, 부활절 등)
+  //  ② 주현절 후 번호 주일은 변화주일 전까지만 동적으로 추가
+  //  → 이렇게 해야 "사순 제1주일"이 "주현 후 제7주일"로 겹치지 않음
+
   const checks = [
+    // 대림절
     { key: 'advent-1', date: cal.advent1 },
     { key: 'advent-2', date: cal.advent2 },
     { key: 'advent-3', date: cal.advent3 },
     { key: 'advent-4', date: cal.advent4 },
+    // 성탄절기
     { key: 'christmas-eve', date: cal.christmas },
     { key: 'christmas-1', date: cal.christmas2 },
+    // 주현절 고정일
     { key: 'epiphany', date: cal.epiphany },
     { key: 'baptism-of-lord', date: cal.baptismOfLord },
-    { key: 'epiphany-2', date: cal.epiphany2 },
-    { key: 'epiphany-3', date: cal.epiphany3 },
-    { key: 'epiphany-4', date: cal.epiphany4 },
-    { key: 'epiphany-5', date: cal.epiphany5 },
-    { key: 'epiphany-6', date: cal.epiphany6 },
-    { key: 'epiphany-7', date: cal.epiphany7 },
-    { key: 'epiphany-8', date: cal.epiphany8 },
+    // ▶ 변화주일: 사순절 직전 주일 — epiphany-N보다 먼저!
     { key: 'transfiguration', date: cal.transfiguration },
+    // 사순절·고난주간 — epiphany-N보다 먼저!
     { key: 'ash-wednesday', date: cal.ashWednesday },
     { key: 'lent-1', date: cal.lent1 },
     { key: 'lent-2', date: cal.lent2 },
@@ -210,6 +213,7 @@ function getSundayKey(date, year) {
     { key: 'maundy-thursday', date: cal.maundyThursday },
     { key: 'good-friday', date: cal.goodFriday },
     { key: 'holy-saturday', date: cal.holySaturday },
+    // 부활절기
     { key: 'easter', date: cal.easter },
     { key: 'easter-2', date: cal.easter2 },
     { key: 'easter-3', date: cal.easter3 },
@@ -218,10 +222,21 @@ function getSundayKey(date, year) {
     { key: 'easter-6', date: cal.easter6 },
     { key: 'ascension', date: cal.ascension },
     { key: 'easter-7', date: cal.easter7 },
+    // 성령강림절~연중
     { key: 'pentecost', date: cal.pentecost },
     { key: 'trinity', date: cal.trinityS },
     { key: 'christ-king', date: cal.christKing },
   ];
+
+  // ▶ 주현 후 번호 주일: 변화주일(transfiguration) 전까지만 동적 추가
+  //   → 매 해 부활절에 따라 주현절 후 주일 수가 달라지므로 동적 계산 필수
+  let epiphanyN = addDays(cal.baptismOfLord, 7); // 주현 후 2주부터
+  let n = 2;
+  while (epiphanyN < cal.transfiguration) {
+    checks.push({ key: `epiphany-${n}`, date: new Date(epiphanyN) });
+    epiphanyN = addDays(epiphanyN, 7);
+    n++;
+  }
 
   // 성령강림 후 주일들 추가
   const ordinary = getPentecostOrdinary(year);
@@ -406,7 +421,7 @@ function getYearHighlights(year) {
     { name: '주의 세례 주일', date: cal.baptismOfLord, season: 'epiphany' },
     { name: '변화주일', date: cal.transfiguration, season: 'epiphany' },
     { name: '재의 수요일', date: cal.ashWednesday, season: 'lent' },
-    { name: '사순절 시작', date: cal.lent1, season: 'lent' },
+    { name: '사순 제1주일', date: cal.lent1, season: 'lent' },
     { name: '종려주일', date: cal.palmSunday, season: 'holy-week' },
     { name: '세족목요일', date: cal.maundyThursday, season: 'holy-week' },
     { name: '성금요일', date: cal.goodFriday, season: 'holy-week' },
